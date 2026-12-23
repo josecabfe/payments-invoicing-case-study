@@ -8,6 +8,10 @@ A consulting firm that also sells specialized training courses, mostly for lawye
 
 ---
 
+[![The demo: one payment updates the course sheet, the bank sheet and the invoice queue](assets/dashboard.png)](https://josecabfe.github.io/payments-invoicing-case-study/?lang=en)
+
+*The interactive demo, with fictional data.*
+
 ## The problem
 
 The firm has trained 5,000+ professionals in 190+ courses over 11 years. At that volume, tracking payments by hand doesn't scale.
@@ -22,7 +26,7 @@ The firm has trained 5,000+ professionals in 190+ courses over 11 years. At that
 ## The solution
 
 1. Record the payment: course, participant, installment, and the bank transfer from a list of unassigned ones.
-2. The course sheet shows "Paid – invoice pending" (details kept as a cell note), and the participant's **pending balance goes down by itself**. The new balance is previewed under the amount before saving (e.g. "1,100,000 → 720,000"), so a mistyped amount is caught before it is written.
+2. The course sheet shows "Paid – invoice pending" (details kept as a cell note), and the participant's **pending balance goes down by itself**. The new balance is previewed under the amount before saving (e.g. "600,000 → 300,000"), so a mistyped amount is caught before it is written.
 3. The bank sheet tags the transfer with course and participant, so it can't be reused.
 4. A card is added to "Invoices to issue". Who to invoice (name or company, and tax ID) comes straight from the enrollment form, plus amount, 10% VAT and amount in words.
 5. The invoice is written by hand in the pre-printed booklet, as before.
@@ -35,10 +39,10 @@ The firm has trained 5,000+ professionals in 190+ courses over 11 years. At that
 
 Each participant has a "pending" cell in the course sheet. Before, someone subtracted every payment in their head and typed the new balance by hand: slow, and easy to get wrong (subtracting wrong, forgetting, subtracting twice). Now the system does it when the payment is saved:
 
-- Paid in full: the cell reads "Cancelled". Paid in parts: each part is subtracted separately.
-- Paid too much: "Cancelled (credit Gs 20,000)", and the user is warned.
+- Paid in full: the cell reads "Paid in full". Paid in parts: each part is subtracted separately.
+- Paid too much: "Paid in full (credit Gs 20,000)", and the user is warned.
 - Balance not entered yet by admin: nothing is subtracted, but the payment is noted on that cell so it can be subtracted later.
-- A quick calculation typed by hand ("=1100000-380000") is replaced by its result; a formula that uses other cells, "Cancelled" or anything unclear is left alone, with a warning.
+- A quick calculation typed by hand ("=600000-300000") is replaced by its result; a formula that uses other cells, "Paid in full" or anything unclear is left alone, with a warning.
 - It runs after the payment is saved: if it ever fails, the payment is kept and the user is told to fix the balance by hand. It never blocks recording payments.
 - The cell stays editable (discounts, scholarships, plan changes); the next payment is subtracted from the corrected value.
 
@@ -67,7 +71,7 @@ Pick from lists instead of typing · search by name or ID number, with or withou
 
 ## Testing and safe releases
 
-26/26 automated tests running the real code on temporary copies (never on the real spreadsheets). They found 2 real bugs before launch; two review rounds fixed ~10 more edge cases. Every pending-balance case (number, text, empty, "Cancelled", exact payment, overpayment, typed calculation, formula, existing note) has its own test.
+26/26 automated tests running the real code on temporary copies (never on the real spreadsheets). They found 2 real bugs before launch; two review rounds fixed ~10 more edge cases. Every pending-balance case (number, text, empty, "Paid in full", exact payment, overpayment, typed calculation, formula, existing note) has its own test.
 
 The system is in daily use and writes to real sheets, so risky changes go through a **separate test system (staging)** first:
 

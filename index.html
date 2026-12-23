@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Payments &amp; Invoicing Flow</title>
 <meta name="description" content="Case study: a web form that cut payment recording from 5 minutes to under 1, updating the course sheet, the bank sheet and an invoice queue at once, for a non-technical sales and finance team. Portfolio project by José Cabral Ferraro.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b4f9c%22/%3E%3Cpath d=%22M9 6h14v20l-3.5-2.5L16 26l-3.5-2.5L9 26z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12.5 14l2.7 2.7 4.6-5%22 fill=%22none%22 stroke=%22%230b4f9c%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://josecabfe.github.io/payments-invoicing-case-study/">
+<meta property="og:title" content="How I optimized a payment process from 5 minutes to under 1">
+<meta property="og:description" content="One form updates the course sheet, the bank sheet and the invoice queue at once. Case study with an interactive demo.">
+<meta property="og:image" content="https://josecabfe.github.io/payments-invoicing-case-study/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How I optimized a payment process from 5 minutes to under 1. 150+ payments in the first 10 days.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -257,6 +267,29 @@
     #demo, details { display: none !important; }
   }
 
+  /* Phones: demo rows become cards */
+  @media (max-width: 640px) {
+    .sheet thead { display: none; }
+    .sheet table, .sheet tbody { display: block; }
+    .sheet tr { border-bottom: 1px solid var(--line); padding: 12px 14px; font-size: 14px; }
+    .sheet tbody tr:last-child { border-bottom: 0; }
+    .sheet td { border: 0; padding: 3px 0; }
+    #prog-body tr { display: flex; flex-wrap: wrap; column-gap: 12px; }
+    #prog-body td { flex: 1 0 100%; display: flex; justify-content: space-between; align-items: center; text-align: right; }
+    #prog-body td[data-l]::before { content: attr(data-l); color: var(--muted); }
+    #prog-body td:nth-child(1) { display: none; }
+    #prog-body td:nth-child(2) { font-weight: 600; font-size: 16px; }
+    #prog-body td:nth-child(3), #prog-body td:nth-child(4) { flex: 0 0 auto; color: var(--muted); }
+    #bank-body tr { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; grid-template-areas: "who who amt" "date ref inv" "course course course"; }
+    #bank-body td:nth-child(1) { grid-area: date; color: var(--muted); }
+    #bank-body td:nth-child(2) { grid-area: ref; color: var(--muted); }
+    #bank-body td:nth-child(3) { grid-area: amt; font-weight: 600; }
+    #bank-body td:nth-child(4) { grid-area: course; color: var(--muted); }
+    #bank-body td:nth-child(5) { grid-area: who; font-weight: 600; }
+    #bank-body td:nth-child(6) { grid-area: inv; }
+    #bank-body td:nth-child(4):has(.empty), #bank-body td:nth-child(6):has(.empty) { display: none; }
+  }
+
   /* ---------- Language switch (EN / ES) ---------- */
   html[lang="es"] .i-en, html:not([lang="es"]) .i-es { display: none !important; }
   .lang-switch {
@@ -492,11 +525,11 @@
     <div class="inner">
       <div class="center i-en">
         <h2>Try it <span class="accent">yourself.</span></h2>
-        <p class="sub"><span class="q">“Does it really catch mistakes?”</span>A small copy of the system with made-up participants. Record a payment and watch three sheets change at once (the pending balance is previewed before you save), then enter an invoice number and look it up in the finder. <strong>Try the special cases too</strong>: an amount larger than the transfer, an invoice number already used, Daniel Vera paying more than he owes, or Federico Sosa, whose balance hasn’t been entered yet.</p>
+        <p class="sub"><span class="q">“Does it really catch mistakes?”</span>A small copy of the system with made-up participants. Record a payment and watch three sheets change at once (the pending balance is previewed before you save), then enter an invoice number and look it up in the finder. <strong>Try the special cases too</strong>: an amount larger than the transfer, an invoice number already used, Daniel Vera (who has a Gs 20,000 discount) paying more than he owes, or Federico Sosa, whose balance hasn’t been entered yet.</p>
       </div>
       <div class="center i-es">
         <h2>Probalo <span class="accent">vos mismo.</span></h2>
-        <p class="sub"><span class="q">“¿De verdad frena los errores?”</span>Una copia chica del sistema con alumnos inventados. Registrá un pago y mirá cómo cambian tres planillas a la vez (el saldo pendiente se ve antes de guardar); después cargá un número de factura y buscala en el buscador. <strong>Probá también los casos especiales</strong>: un monto mayor a la transferencia, un número de factura ya usado, Daniel Vera pagando más de lo que debe, o Federico Sosa, que todavía no tiene cargado su saldo.</p>
+        <p class="sub"><span class="q">“¿De verdad frena los errores?”</span>Una copia chica del sistema con alumnos inventados. Registrá un pago y mirá cómo cambian tres planillas a la vez (el saldo pendiente se ve antes de guardar); después cargá un número de factura y buscala en el buscador. <strong>Probá también los casos especiales</strong>: un monto mayor a la transferencia, un número de factura ya usado, Daniel Vera (que tiene un descuento de Gs 20.000) pagando más de lo que debe, o Federico Sosa, que todavía no tiene cargado su saldo.</p>
       </div>
       <div class="tile">
       <div class="demo-head">
@@ -564,7 +597,7 @@
       <div class="cells i-en">
         <div class="moment">
           <p class="when">Before</p>
-          <div class="xl"><div class="xl-head"><span>F7</span><span>Installment 2</span></div><div class="xl-body">Transfer · 300,000 · 22 Sep</div></div>
+          <div class="xl"><div class="xl-head"><span>F7</span><span>Installment 2</span></div><div class="xl-body">Transfer · 300,000 · 25 Sep</div></div>
           <p class="why">A free-text note typed by hand after checking the bank. Later overwritten by the invoice number.</p>
         </div>
         <div class="moment">
@@ -574,14 +607,14 @@
         </div>
         <div class="moment">
           <p class="when">Invoice issued</p>
-          <div class="xl"><div class="xl-head"><span>F7</span><span>Installment 2</span></div><div class="xl-body selected"><span class="chip inv">001-001-0000123</span><span class="note-corner" title="Cell note"></span></div></div>
+          <div class="xl"><div class="xl-head"><span>F7</span><span>Installment 2</span></div><div class="xl-body selected"><span class="chip inv">001-001-0000122</span><span class="note-corner" title="Cell note"></span></div></div>
           <p class="why">Same number written in the bank sheet. Removed from the queue.</p>
         </div>
       </div>
       <div class="cells i-es">
         <div class="moment">
           <p class="when">Antes</p>
-          <div class="xl"><div class="xl-head"><span>F7</span><span>Cuota 2</span></div><div class="xl-body">Transferencia · 300.000 · 22 sep</div></div>
+          <div class="xl"><div class="xl-head"><span>F7</span><span>Cuota 2</span></div><div class="xl-body">Transferencia · 300.000 · 25 sep</div></div>
           <p class="why">Una nota escrita a mano después de revisar el banco. Más tarde se sobrescribía con el número de factura.</p>
         </div>
         <div class="moment">
@@ -591,7 +624,7 @@
         </div>
         <div class="moment">
           <p class="when">Factura emitida</p>
-          <div class="xl"><div class="xl-head"><span>F7</span><span>Cuota 2</span></div><div class="xl-body selected"><span class="chip inv">001-001-0000123</span><span class="note-corner" title="Nota de la celda"></span></div></div>
+          <div class="xl"><div class="xl-head"><span>F7</span><span>Cuota 2</span></div><div class="xl-body selected"><span class="chip inv">001-001-0000122</span><span class="note-corner" title="Nota de la celda"></span></div></div>
           <p class="why">El mismo número se escribe en el banco. Sale de la cola.</p>
         </div>
       </div>
@@ -778,7 +811,7 @@
           <li>LockService prevents simultaneous saves. CacheService handles sessions.</li>
           <li>Password per screen (payments, invoices or both), 6-hour sessions, a 15-minute lockout after 5 failed attempts, and every server function checks the session.</li>
           <li>Invoice finder: matches full or partial numbers (e.g. “123” finds 1-1-123), shows the exact match first and up to 30 results, groups every payment under one invoice, and only reads the sheets.</li>
-          <li>Pending balance: small, testable functions, one that only calculates the new balance and one that reads and writes the cell. It keeps the cell’s format (number stays number, text stays text), replaces a quick typed calculation like “=1100000-380000” with its result, and leaves formulas that use other cells alone. It runs inside the same lock as the payment, and after it: if it fails, the payment is still saved and the user is told to fix the balance by hand. Every case was covered by automated tests before release.</li>
+          <li>Pending balance: small, testable functions, one that only calculates the new balance and one that reads and writes the cell. It keeps the cell’s format (number stays number, text stays text), replaces a quick typed calculation like “=600000-300000” with its result, and leaves formulas that use other cells alone. It runs inside the same lock as the payment, and after it: if it fails, the payment is still saved and the user is told to fix the balance by hand. Every case was covered by automated tests before release.</li>
           <li>Staging: a second Apps Script project pointing only to copies of the sheets, a sync script that refuses to upload if any real sheet reference is left, and a setup step that checks each copy’s columns before changing anything.</li>
           <li>Developed locally with clasp and git.</li>
         </ul>
@@ -809,7 +842,7 @@
           <li>LockService evita que dos personas guarden a la vez. CacheService maneja las sesiones.</li>
           <li>Contraseña por pantalla (pagos, facturas o ambas), sesiones de 6 horas, bloqueo de 15 minutos tras 5 intentos fallidos, y cada función del servidor verifica la sesión.</li>
           <li>Buscador de facturas: encuentra números completos o parciales (ej. “123” encuentra 1-1-123), muestra primero la coincidencia exacta y hasta 30 resultados, agrupa todos los pagos de una misma factura y solo lee las planillas.</li>
-          <li>Saldo pendiente: funciones chicas y testeables, una que solo calcula el saldo nuevo y otra que lee y escribe la celda. Respeta el formato de la celda (si era número queda número, si era texto queda texto), reemplaza una cuenta rápida escrita a mano como “=1100000-380000” por su resultado, y no toca las fórmulas que usan otras celdas. Corre dentro del mismo bloqueo que el pago, y después de él: si falla, el pago queda guardado igual y se avisa para corregir el saldo a mano. Cada caso se cubrió con pruebas automáticas antes de subirlo.</li>
+          <li>Saldo pendiente: funciones chicas y testeables, una que solo calcula el saldo nuevo y otra que lee y escribe la celda. Respeta el formato de la celda (si era número queda número, si era texto queda texto), reemplaza una cuenta rápida escrita a mano como “=600000-300000” por su resultado, y no toca las fórmulas que usan otras celdas. Corre dentro del mismo bloqueo que el pago, y después de él: si falla, el pago queda guardado igual y se avisa para corregir el saldo a mano. Cada caso se cubrió con pruebas automáticas antes de subirlo.</li>
           <li>Staging: un segundo proyecto de Apps Script que apunta solo a copias de las planillas, un script de sincronización que no sube nada si queda una referencia real, y un paso de preparación que revisa las columnas de cada copia antes de cambiar nada.</li>
           <li>Desarrollado en local con clasp y git.</li>
         </ul>
@@ -863,17 +896,21 @@
   var START = {
     students: [
       { p: "XL", no: 1, t: "new", name: "Ana Torres", id: "4.218.390", bill: ["Ana Torres", "4218390-5"], due: 300000, inst: [{ inv: "001-001-0000118", ref: "TRF-5498", date: "2026-09-22", amt: 300000 }, { pend: "TRF-5512" }, null] },
-      { p: "XL", no: 2, t: "new", name: "Bruno Medina", id: "5.067.112", bill: ["Bruno Medina", "5067112-8"], due: 600000, inst: [{ inv: "001-001-0000119", ref: "CASH-0", date: "2026-09-23", amt: 300000 }, null, null] },
-      { p: "XL", no: 3, t: "new", name: "Camila Rojas", id: "3.991.457", bill: ["Camila Rojas", "3991457-2"], due: 900000, inst: [null, null, null] },
-      { p: "XL", no: 4, t: "ret", name: "Daniel Vera", id: "4.730.268", bill: ["Daniel Vera", "4730268-0"], due: 230000, inst: [{ inv: "001-001-0000120", ref: "TRF-5470", date: "2026-09-18", amt: 250000 }, { inv: "001-001-0000120", ref: "TRF-5470", date: "2026-09-18", amt: 250000 }, null] },
-      { p: "PB", no: 1, t: "new", name: "Elena Duarte", id: "5.302.845", bill: ["Elena Duarte", "5302845-1"], due: 450000, inst: [{ inv: "001-001-0000121", ref: "TRF-5476", date: "2026-09-19", amt: 450000 }, null] },
+      { p: "XL", no: 2, t: "new", name: "Bruno Medina", id: "5.067.112", bill: ["Bruno Medina", "5067112-8"], due: 600000, inst: [{ inv: "001-001-0000119", ref: "TRF-5503", date: "2026-09-23", amt: 300000 }, null, null] },
+      { p: "XL", no: 3, t: "new", name: "Camila Rojas", id: "3.991.457", bill: ["Camila Rojas", "3991457-2"], due: 600000, inst: [{ pend: "TRF-5520" }, null, null] },
+      { p: "XL", no: 4, t: "ret", name: "Daniel Vera", id: "4.730.268", bill: ["Daniel Vera", "4730268-0"], due: 230000, inst: [{ inv: "001-001-0000120", ref: "TRF-5506", date: "2026-09-24", amt: 250000 }, { inv: "001-001-0000120", ref: "TRF-5506", date: "2026-09-24", amt: 250000 }, null] },
+      { p: "PB", no: 1, t: "new", name: "Elena Duarte", id: "5.302.845", bill: ["Elena Duarte", "5302845-1"], due: 450000, inst: [{ inv: "001-001-0000121", ref: "TRF-5508", date: "2026-09-24", amt: 450000 }, null] },
       { p: "PB", no: 2, t: "ret", name: "Federico Sosa", id: "4.115.903", bill: ["Sosa & Partners Law Firm", "80045612-3"], due: null, inst: [null, null] },
-      { p: "PB", no: 3, t: "new", name: "Gabriela Núñez", id: "3.874.226", bill: ["Gabriela Núñez", "3874226-6"], due: 450000, inst: [{ pend: "TRF-5520" }, null] }
+      { p: "PB", no: 3, t: "new", name: "Gabriela Núñez", id: "3.874.226", bill: ["Gabriela Núñez", "3874226-6"], due: 900000, inst: [null, null] }
     ],
     bank: [
       { date: "2026-09-22", ref: "TRF-5498", amt: 300000, who: "TORRES ANA", p: "XL", s: 0, inv: "001-001-0000118" },
+      { date: "2026-09-23", ref: "TRF-5503", amt: 300000, who: "MEDINA BRUNO", p: "XL", s: 1, inv: "001-001-0000119" },
+      { date: "2026-09-24", ref: "TRF-5506", amt: 500000, who: "VERA DANIEL", p: "XL", s: 3, inv: "001-001-0000120" },
+      { date: "2026-09-24", ref: "TRF-5508", amt: 450000, who: "DUARTE ELENA", p: "PB", s: 4, inv: "001-001-0000121" },
       { date: "2026-09-25", ref: "TRF-5512", amt: 300000, who: "TORRES ANA", p: "XL", s: 0, inv: "" },
-      { date: "2026-09-26", ref: "TRF-5520", amt: 450000, who: "NUNEZ GABRIELA", p: "PB", s: 6, inv: "" },
+      { date: "2026-09-26", ref: "TRF-5520", amt: 300000, who: "ROJAS CAMILA", p: "XL", s: 2, inv: "" },
+      { date: "2026-09-28", ref: "TRF-5528", amt: 300000, who: "TORRES ANA", p: "", s: -1, inv: "" },
       { date: "2026-09-29", ref: "TRF-5531", amt: 300000, who: "MEDINA BRUNO", p: "", s: -1, inv: "" },
       { date: "2026-09-30", ref: "TRF-5537", amt: 400000, who: "SOSA &amp; PARTNERS", p: "", s: -1, inv: "" },
       { date: "2026-10-01", ref: "TRF-5544", amt: 300000, who: "ROJAS CAMILA", p: "", s: -1, inv: "" },
@@ -881,7 +918,7 @@
     ],
     queue: [
       { s: 0, k: 1, ref: "TRF-5512", date: "2026-09-25", amt: 300000 },
-      { s: 6, k: 0, ref: "TRF-5520", date: "2026-09-26", amt: 450000 }
+      { s: 2, k: 0, ref: "TRF-5520", date: "2026-09-26", amt: 300000 }
     ]
   };
   var st, seq = 0, flashKeys = {};
@@ -1010,14 +1047,14 @@
   // Pure: what the balance becomes after a payment (doesn't touch the sheet)
   function newPending(due, amt) {
     if (due === null) return { skip: true };                    // not entered yet: note the payment instead
-    if (due <= 0) return { skip: true, done: true };            // already "Cancelled": leave it
+    if (due <= 0) return { skip: true, done: true };            // already paid in full: leave it
     var left = due - amt;
     return left > 0 ? { due: left } : { due: 0, credit: -left };
   }
   function dueText(s) {
     if (s.due === null) return "";
     if (s.due > 0) return money(s.due);
-    return T("Cancelled", "Cancelado") + (s.credit ? T(" (credit Gs ", " (saldo a favor Gs ") + money(s.credit) + ")" : "");
+    return T("Paid in full", "Cancelado") + (s.credit ? T(" (credit Gs ", " (saldo a favor Gs ") + money(s.credit) + ")" : "");
   }
   function showPreview() {
     var s = st.students[+fStu.value], amt = parseInt(String(fAmt.value).replace(/\D/g, ""), 10) || 0, el = $("f-prev");
@@ -1025,9 +1062,9 @@
     if (!amt || !s.inst.some(function (c) { return !c; })) { el.innerHTML = ""; return; }
     var r = newPending(s.due, amt);
     if (r.skip && !r.done) { el.className = "preview warn"; el.innerHTML = T("Pending: <strong>not entered yet</strong>, the payment will be noted", "Pendiente: <strong>sin cargar</strong>, el pago queda anotado"); return; }
-    if (r.skip) { el.innerHTML = T("Pending: <strong>already cancelled</strong>", "Pendiente: <strong>ya cancelado</strong>"); return; }
+    if (r.skip) { el.innerHTML = T("Pending: <strong>already paid in full</strong>", "Pendiente: <strong>ya cancelado</strong>"); return; }
     if (r.credit) el.className = "preview warn";
-    el.innerHTML = T("Pending: ", "Pendiente: ") + money(s.due) + " → <strong>" + (r.due ? money(r.due) : T("Cancelled", "Cancelado") + (r.credit ? T(" (credit ", " (a favor ") + money(r.credit) + ")" : "")) + "</strong>";
+    el.innerHTML = T("Pending: ", "Pendiente: ") + money(s.due) + " → <strong>" + (r.due ? money(r.due) : T("Paid in full", "Cancelado") + (r.credit ? T(" (credit ", " (a favor ") + money(r.credit) + ")" : "")) + "</strong>";
   }
   // Runs after the payment is saved; never blocks it
   function applyPending(s, amt, k, date) {
@@ -1036,9 +1073,9 @@
       s.dueNote = (s.dueNote || []).concat(fmt(date) + T(" – inst. ", " – cuota ") + (k + 1) + " – " + money(amt));
       return T(" Pending balance not entered yet: the payment was noted on that cell, to subtract it later.", " El saldo pendiente no está cargado: el pago quedó anotado en esa celda, para restarlo después.");
     }
-    if (r.skip) return T(" The pending balance already said “Cancelled”, so it wasn’t touched. Check it.", " El saldo ya decía “Cancelado”, así que no se tocó. Revisalo.");
+    if (r.skip) return T(" The pending balance already said “Paid in full”, so it wasn’t touched. Check it.", " El saldo ya decía “Cancelado”, así que no se tocó. Revisalo.");
     s.due = r.due; s.credit = r.credit || 0;
-    return r.credit ? T(" The participant paid Gs " + money(r.credit) + " more than they owed: balance marked “Cancelled” with a credit.", " El alumno pagó Gs " + money(r.credit) + " de más: saldo marcado “Cancelado” con saldo a favor.") : "";
+    return r.credit ? T(" The participant paid Gs " + money(r.credit) + " more than they owed: balance marked “Paid in full” with a credit.", " El alumno pagó Gs " + money(r.credit) + " de más: saldo marcado “Cancelado” con saldo a favor.") : "";
   }
 
   function save() {
@@ -1087,9 +1124,9 @@
       var t = T("Payments not yet subtracted: ", "Pagos todavía no descontados: ") + s.dueNote.join("; ");
       note = '<span class="note-corner" title="' + esc(t) + '"></span>';
     }
-    var v = s.due === null ? '<span class="empty">—</span>' : s.due > 0 ? money(s.due) : '<span class="chip inv">' + T("Cancelled", "Cancelado") + "</span>" +
+    var v = s.due === null ? '<span class="empty">—</span>' : s.due > 0 ? money(s.due) : '<span class="chip inv">' + T("Paid in full", "Cancelado") + "</span>" +
       (s.credit ? '<br><span class="muted" style="font-size:12px">' + T("credit ", "a favor ") + money(s.credit) + "</span>" : "");
-    return '<td class="' + cls + '">' + v + note + "</td>";
+    return '<td class="' + cls + '" data-l="' + T("Pending (Gs)", "Pendiente (Gs)") + '"><span>' + v + "</span>" + note + "</td>";
   }
 
   function renderProgram() {
@@ -1100,7 +1137,7 @@
     $("prog-body").innerHTML = st.students.map(function (s, i) {
       if (s.p !== p) return "";
       return "<tr><td>" + s.no + "</td><td>" + esc(s.name) + "</td><td>" + s.id + "</td><td>" + (s.t === "ret" ? T("Returning", "Vuelve") : T("New", "Nuevo")) + "</td>" +
-        s.inst.map(function (c, k) { return "<td" + fl("c" + i + "-" + k) + ">" + cell(c) + "</td>"; }).join("") + dueCell(s, i) + "</tr>";
+        s.inst.map(function (c, k) { return "<td" + fl("c" + i + "-" + k) + ' data-l="' + T("Installment ", "Cuota ") + (k + 1) + '">' + cell(c) + "</td>"; }).join("") + dueCell(s, i) + "</tr>";
     }).join("");
   }
   function renderBank() {
@@ -1115,6 +1152,8 @@
   function renderQueue() {
     st.queue.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     $("queue-count").textContent = st.queue.length ? st.queue.length + T(" pending · sorted by payment date", " pendientes · ordenadas por fecha de pago") : T("all invoiced", "todo facturado");
+    // Placeholder suggests the next invoice numbers in the booklet
+    var next = 1 + Math.max.apply(null, invoices().map(function (v) { return +v.no.split("-")[2]; }));
     $("queue").innerHTML = st.queue.length ? st.queue.map(function (q, i) {
       var s = st.students[q.s], pr = PROGRAMS[s.p];
       return '<div class="qcard' + (flashKeys["q" + q.ref] ? " flash" : "") + '">' +
@@ -1127,7 +1166,7 @@
         '<p class="muted">' + T("VAT 10% included: ", "IVA 10% incluido: ") + money(vat(q.amt)) + "</p>" +
         '<p class="muted">' + words(q.amt) + "</p>" +
         (q.note ? '<p class="qnote"><strong>' + T("Note:", "Nota:") + "</strong> " + esc(q.note) + "</p>" : "") +
-        '<div class="qrow"><input data-q="' + i + '" placeholder="001-001-0000123" aria-label="' + T("Invoice number for ", "Número de factura para ") + esc(s.name) + '"><button class="btn primary" data-done="' + i + '" type="button">' + T("Done", "Hecho") + "</button></div>" +
+        '<div class="qrow"><input data-q="' + i + '" placeholder="001-001-' + String(next + i).padStart(7, "0") + '" aria-label="' + T("Invoice number for ", "Número de factura para ") + esc(s.name) + '"><button class="btn primary" data-done="' + i + '" type="button">' + T("Done", "Hecho") + "</button></div>" +
         '<p class="qerr" id="qerr' + i + '"></p></div>';
     }).join("") : '<div class="qempty">' + T("Nothing left to invoice. Every payment has its invoice number.", "No queda nada por facturar. Cada pago tiene su número de factura.") + "</div>";
   }
