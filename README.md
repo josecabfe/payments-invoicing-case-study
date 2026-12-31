@@ -1,10 +1,10 @@
 # How I optimized a payment process from 5 minutes to under 1
 
-**Case study: a zero-cost web form that records each course payment once and updates the course sheet, the bank sheet and an invoice queue at the same time, for a non-technical sales and finance team.**
+**Case study: a web form where a sales and finance team records each course payment once. It updates the course sheet, the bank sheet and a list of invoices to issue, with no extra software cost.**
 
 ### [▶ Read the case study and try the demo](https://josecabfe.github.io/payments-invoicing-case-study/?lang=en) · [Versión en español](https://josecabfe.github.io/payments-invoicing-case-study/?lang=es)
 
-A consulting firm that also sells specialized training courses, mostly for lawyers, tracked every payment by hand: checking the bank, typing a note into each course spreadsheet, and keeping no list of invoices still to issue. Now one form does the matching in under a minute, and nothing gets forgotten.
+A consulting firm that also sells specialized training courses, mostly for lawyers, tracked every payment by hand. Someone checked the bank and typed a note into the course spreadsheet, and there was no list of invoices still to issue. Now they fill in one form in under a minute, and every payment stays on a list until it has an invoice.
 
 ---
 
@@ -14,12 +14,12 @@ A consulting firm that also sells specialized training courses, mostly for lawye
 
 ## The problem
 
-The firm has trained 5,000+ professionals in 190+ courses over 11 years. At that volume, tracking payments by hand doesn't scale.
+The firm has trained 5,000+ professionals in 190+ courses over 11 years. That is a lot of payments to track by hand.
 
 - Each payment took 4–5 minutes of cross-checking the bank statement against several spreadsheets, and ended up as a free-text note in a cell.
-- Prices vary: new participants pay full price and returning participants pay another, plus special promotions, personal discounts and group discounts on request. Every payment had to be checked against its own deal. That is a big part of why it was slow.
+- Prices vary: new participants pay full price and returning participants pay another, plus special promotions, personal discounts and group discounts on request. Every payment had to be checked against its own deal, which took a good part of those minutes.
 - Every course has its own spreadsheet, with 1 to 4 installments and slightly different layouts.
-- Typos, transfers assigned twice or to the wrong person, and payments never invoiced because there was no pending list.
+- There were typos, and transfers assigned twice or to the wrong person. Some payments were never invoiced because nobody had a list of what was pending.
 
 **Constraints from management:** change the routine as little as possible; everything must stay editable by hand; the person who invoices shouldn't see participant details; no new software costs.
 
@@ -37,24 +37,24 @@ The firm has trained 5,000+ professionals in 190+ courses over 11 years. At that
 
 ## Pending balance, handled automatically
 
-Each participant has a "pending" cell in the course sheet. Before, someone subtracted every payment in their head and typed the new balance by hand: slow, and easy to get wrong (subtracting wrong, forgetting, subtracting twice). Now the system does it when the payment is saved:
+Each participant has a "pending" cell in the course sheet. Before, someone subtracted every payment in their head and typed the new balance. It was easy to get the sum wrong, forget it or do it twice. Now the system does it when the payment is saved:
 
 - Paid in full: the cell reads "Paid in full". Paid in parts: each part is subtracted separately.
 - Paid too much: "Paid in full (credit Gs 20,000)", and the user is warned.
 - Balance not entered yet by admin: nothing is subtracted, but the payment is noted on that cell so it can be subtracted later.
 - A quick calculation typed by hand ("=600000-300000") is replaced by its result; a formula that uses other cells, "Paid in full" or anything unclear is left alone, with a warning.
-- It runs after the payment is saved: if it ever fails, the payment is kept and the user is told to fix the balance by hand. It never blocks recording payments.
+- It runs after the payment is saved. If it fails, the payment is kept and the user is told to fix the balance by hand.
 - The cell stays editable (discounts, scholarships, plan changes); the next payment is subtracted from the corrected value.
 
-## A deliberate choice: a simple core, editable edges
+## What I chose not to automate
 
-The two common prices, **new participant** (full price) and **returning participant**, are built in. Promotions, personal discounts and group deals change all the time, so instead of building a rule for each one, special cases go under an **"Other"** category with a comment the rest of the team can see, and every cell stays editable by hand. The system automates the everyday path (one payment, one transfer, one invoice) and the checks that stop costly mistakes, and keeps manual edits in sync across sheets.
+The two common prices, **new participant** (full price) and **returning participant**, are built in. Promotions, personal discounts and group deals change all the time, so I didn't build a rule for each one. Special cases go under **"Other"**, with a comment the rest of the team can see, and every cell can still be edited by hand. The system handles the usual case (one payment, one transfer, one invoice), runs the checks that stop costly mistakes, and copies manual edits to the other sheets.
 
-The result is a system that is simple to use, simple to build and maintain, and fits naturally into the work the sales and finance team was already doing.
+This kept the system small enough to maintain, and the team works much as it did before.
 
 ## Designed to meet people at their level
 
-Pick from lists instead of typing · search by name or ID number, with or without accents · plain-language error messages that say what to do next · works on phone or computer · payments and invoicing each have their own screen · find any invoice by all or part of its number.
+People pick from lists instead of typing, and can search by name or ID number, with or without accents. Error messages say in plain words what to do next. It works on a phone or a computer, and payments and invoicing each have their own screen.
 
 ## Mistakes it prevents
 
@@ -71,7 +71,7 @@ Pick from lists instead of typing · search by name or ID number, with or withou
 
 ## Testing and safe releases
 
-26/26 automated tests running the real code on temporary copies (never on the real spreadsheets). They found 2 real bugs before launch; two review rounds fixed ~10 more edge cases. Every pending-balance case (number, text, empty, "Paid in full", exact payment, overpayment, typed calculation, formula, existing note) has its own test.
+All 26 automated tests pass. They run the real code on temporary copies, never on the real spreadsheets. They found 2 real bugs before launch, and two rounds of review fixed about 10 more unusual cases. Every pending-balance case (number, text, empty, "Paid in full", exact payment, overpayment, typed calculation, formula, existing note) has its own test.
 
 The system is in daily use and writes to real sheets, so risky changes go through a **separate test system (staging)** first:
 
@@ -85,7 +85,7 @@ The system is in daily use and writes to real sheets, so risky changes go throug
 | | |
 |---|---|
 | Time to record a payment | **under 1 min** (was 4–5 min) |
-| Payments recorded through the form | **150+** in the first 10 days; now fully part of the team’s daily workflow |
+| Payments recorded through the form | **150+** in the first 10 days; the team now uses it every day |
 | Daily users | 3 |
 | Extra software cost | $0 (Google Workspace) |
 
@@ -95,7 +95,7 @@ Google Apps Script (JavaScript) · Google Sheets · LockService · installable t
 
 ---
 
-*Real project at my current job. Our participants trust us with their personal and financial information, so no real names, ID numbers, amounts or screenshots of the real system are shown. All names, ID numbers and amounts in the demo are fictional, generated with AI. Numbers are rounded.*
+*Real project at my current job. To protect our participants' personal and financial information, I don't show real names, ID numbers, amounts or screenshots of the real system. All names, ID numbers and amounts in the demo are fictional, generated with AI. Numbers are rounded.*
 
 *Another project for the same team: [How I rescued storm-damaged records and made them searchable in seconds](https://josecabfe.github.io/storm-proof-records/)*
 
