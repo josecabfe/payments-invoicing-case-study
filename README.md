@@ -14,7 +14,7 @@ A consulting firm that also sells specialized training courses, mostly for lawye
 
 ## The problem
 
-The firm has trained 5,000+ professionals in 190+ courses over 11 years. That is a lot of payments to track by hand.
+The firm has trained 5,100+ professionals in 190+ courses over 11 years. That is a lot of payments to track by hand.
 
 - Each payment took 4–5 minutes of cross-checking the bank statement against several spreadsheets, and ended up as a free-text note in a cell.
 - Prices vary: new participants pay full price and returning participants pay another, plus special promotions, personal discounts and group discounts on request. Every payment had to be checked against its own deal, which took a good part of those minutes.
